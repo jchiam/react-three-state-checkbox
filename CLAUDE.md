@@ -58,14 +58,14 @@ DOM-mock runner — real Chromium. Notable pieces:
 - Coverage is collected via `vite-plugin-istanbul` instrumentation; a custom
   fixture (`tests/fixtures.ts`) dumps `window.__coverage__` to `.nyc_output/`
   after each test, and `playwright/teardown.ts` turns that into
-  `coverage/lcov.info`. CI uploads only the React 19 / Node 24 run to Codecov.
+  `coverage/lcov.info`. CI uploads only the React 19 / Node 26 run to Codecov.
 - Tests include `toHaveScreenshot` visual assertions — snapshots live under
   `tests/*-snapshots/` and are per-platform, so regenerate them on the same OS
   CI uses (Linux) or expect pixel diffs.
 - Ref-forwarding behavior is exercised through `tests/stories/` fixtures
   (`FunctionRefCheckbox`, `ObjectRefCheckbox`).
 
-CI matrix: **React 18 + 19 × Node 22 + 24** (`.github/workflows/ci.yml`). The
+CI matrix: **React 18 + 19 × Node 22 + 24 + 26** (`.github/workflows/ci.yml`). The
 React 18 jobs reinstall `react@18`/`react-dom@18` over the React 19 devDeps.
 
 ## Gotchas (learned the hard way)
