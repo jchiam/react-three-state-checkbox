@@ -29,7 +29,7 @@
   },
   "homepage": "https://github.com/jchiam/react-three-state-checkbox#readme",
   "engines": {
-    "node": ">=22.13"
+    "node": ">=24"
   },
   "files": [
     "lib",
