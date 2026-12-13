@@ -10,7 +10,7 @@ React component for checkbox that supports the indeterminate state conveniently.
 ## Compatibility
 
 - React 18 or 19
-- Node.js >= 22
+- Node.js >= 24
 
 ## Installation
 The most straightforward way to use this component in your project is to either use `npm` or `yarn`.

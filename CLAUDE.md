@@ -65,7 +65,7 @@ DOM-mock runner — real Chromium. Notable pieces:
 - Ref-forwarding behavior is exercised through `tests/stories/` fixtures
   (`FunctionRefCheckbox`, `ObjectRefCheckbox`).
 
-CI matrix: **React 18 + 19 × Node 22 + 24 + 26** (`.github/workflows/ci.yml`). The
+CI matrix: **React 18 + 19 × Node 24 + 26** (`.github/workflows/ci.yml`). The
 React 18 jobs reinstall `react@18`/`react-dom@18` over the React 19 devDeps.
 
 ## Gotchas (learned the hard way)
