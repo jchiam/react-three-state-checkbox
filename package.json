@@ -8,8 +8,9 @@
   "scripts": {
     "build": "rm -rf ./lib && tsc",
     "prepare": "is-ci || husky",
-    "test": "rm -rf .nyc_output && playwright test --config=playwright-ct.config.mjs",
-    "test:ui": "rm -rf .nyc_output && playwright test --config=playwright-ct.config.mjs --ui",
+    "test": "vitest run --coverage",
+    "test:ui": "vitest --ui",
+    "test:update-screenshots": "vitest run --update",
     "lint": "eslint ./src"
   },
   "repository": {
@@ -37,31 +38,26 @@
   ],
   "devDependencies": {
     "@jchiam/eslint-config": "^7.0.0",
-    "@playwright/experimental-ct-react": "^1.59.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.5.0",
     "eslint-plugin-import-x": "^4.20.1",
     "eslint-plugin-react-hooks": "^7.1.1",
     "husky": "^9.1.7",
     "is-ci": "^4.1.0",
-    "istanbul-lib-coverage": "^3.2.2",
-    "istanbul-lib-report": "^3.0.1",
-    "istanbul-reports": "^3.2.0",
+    "playwright": "^1.66.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "typescript": "^6.0.2",
     "typescript-eslint": "^8.0.0",
-    "vite": "^8.0.8",
-    "vite-plugin-istanbul": "^9.0.0"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "vitest-browser-react": "^2.3.0"
   },
   "peerDependencies": {
     "react": "18 || 19",
     "react-dom": "18 || 19"
-  },
-  "overrides": {
-    "js-yaml": "^4.3.1",
-    "glob": "^14.0.6",
-    "minimatch": "^11.0.10"
   }
 }

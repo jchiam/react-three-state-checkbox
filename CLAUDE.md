@@ -14,27 +14,29 @@ support for the `indeterminate` (third) state. Published to npm as
 ```bash
 npm run build      # rm -rf ./lib && tsc  → emits lib/ (the published artifact)
 npm run lint       # eslint ./src
-npm test           # Playwright component tests + coverage
-npm run test:ui    # same, in Playwright UI mode
+npm test           # Vitest browser-mode tests (Chromium) + coverage
+npm run test:ui    # same, in the Vitest UI
 ```
 
-Run a single test (the `npm test` script wipes coverage first, so call Playwright directly):
+Run a single test:
 
 ```bash
-npx playwright test --config=playwright-ct.config.mjs -g "forwards object ref"
+npx vitest run -t "forwards object ref"
 ```
 
-Update visual snapshots after an intentional rendering change:
+Update reference screenshots after an intentional rendering change:
 
 ```bash
-npx playwright test --config=playwright-ct.config.mjs --update-snapshots
+npm run test:update-screenshots
 ```
+
+Browsers come from Playwright: run `npx playwright install chromium` once.
 
 ### Shell note (Windows)
 
-`build` and `test` scripts use `rm -rf`, which is POSIX-only. On this Windows
-machine they fail under cmd/PowerShell — run them through the Bash tool (Git
-Bash) instead. Plain `eslint`/`tsc`/`npx playwright` invocations work in any shell.
+The `build` script uses `rm -rf`, which is POSIX-only. On this Windows
+machine it fails under cmd/PowerShell — run it through the Bash tool (Git
+Bash) instead. Plain `eslint`/`tsc`/`npx vitest` invocations work in any shell.
 
 ## Architecture
 
@@ -52,21 +54,27 @@ Bash) instead. Plain `eslint`/`tsc`/`npx playwright` invocations work in any she
 
 ## Testing
 
-Playwright **component testing** (`@playwright/experimental-ct-react`), not a
-DOM-mock runner — real Chromium. Notable pieces:
+**Vitest browser mode** (`vitest.config.mts`, `@vitest/browser-playwright`,
+`vitest-browser-react`), not a DOM-mock runner — real Chromium driven by
+Playwright, because `indeterminate`, `:indeterminate` and the screenshots need
+a real browser. Notable pieces:
 
-- Coverage is collected via `vite-plugin-istanbul` instrumentation; a custom
-  fixture (`tests/fixtures.ts`) dumps `window.__coverage__` to `.nyc_output/`
-  after each test, and `playwright/teardown.ts` turns that into
-  `coverage/lcov.info`. CI uploads only the React 19 / Node 26 run to Codecov.
-- Tests include `toHaveScreenshot` visual assertions — snapshots live under
-  `tests/*-snapshots/` and are per-platform, so regenerate them on the same OS
-  CI uses (Linux) or expect pixel diffs.
+- This replaced Playwright component testing: `@playwright/experimental-ct-react`
+  was discontinued after 1.62.1 and does not work with newer Playwright.
+- Coverage is Vitest's built-in V8 provider, written to `coverage/lcov.info`.
+  CI uploads only the React 19 / Node 26 run to Codecov.
+- Tests include `toMatchScreenshot` visual assertions. References live under
+  `tests/__screenshots__/<test file>/` as `<name>-chromium.png`, one per
+  browser with no platform suffix (`resolveScreenshotPath` in the config), so
+  the same images serve Linux CI and local Windows runs. Diffs from a failed
+  comparison go to `.vitest/` (git-ignored).
 - Ref-forwarding behavior is exercised through `tests/stories/` fixtures
   (`FunctionRefCheckbox`, `ObjectRefCheckbox`).
 
 CI matrix: **React 18 + 19 × Node 24 + 26** (`.github/workflows/ci.yml`). The
-React 18 jobs reinstall `react@18`/`react-dom@18` over the React 19 devDeps.
+React 18 jobs reinstall `react@18`/`react-dom@18` over the React 19 devDeps,
+with `--legacy-peer-deps`. That flag prunes peer-only packages, which is why
+`vite` (a peer of `vitest`) must stay a direct devDependency.
 
 ## Gotchas (learned the hard way)
 
