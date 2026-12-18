@@ -37,7 +37,7 @@
     "LICENSE"
   ],
   "devDependencies": {
-    "@jchiam/eslint-config": "^7.0.0",
+    "@jchiam/eslint-config": "^8.0.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.1.2",
